@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Late-2026 YouTube Monetization Sprint Audit | Interactive Strategy Report</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF8F5',
+            card: '#FFFFFF',
+            sand: '#F3EFEA',
+            ink: '#1C1917',
+            muted: '#57534E',
+            borderwarm: '#E6E0D6',
+            amberaccent: '#B45309',
+            amberlight: '#FEF3C7',
+            navy: '#1E3A5F',
+            navylight: '#EFF6FF',
+            pass: '#15803D',
+            passbg: '#DCFCE7',
+            warn: '#B45309',
+            warnbg: '#FEF3C7',
+            danger: '#B91C1C',
+            dangerbg: '#FEE2E2'
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Instrument Serif', 'serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1C1917;
+      overflow-x: hidden;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 300px;
+      max-height: 380px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 340px;
+      }
+    }
+    input[type="range"] {
+      accent-color: #B45309;
+    }
+    .tab-active {
+      background-color: #1C1917;
+      color: #FAF8F5;
+      border-color: #1C1917;
+    }
+    .editorial-shadow {
+      box-shadow: 0 2px 12px rgba(28, 25, 23, 0.04);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-amberlight selection:text-ink">
+<!-- Chosen Palette: Warm Editorial Paper & Receipt (Ground #FAF8F5, Surface #FFFFFF, Border #E6E0D6, Ink #1C1917, Accent Amber #B45309, Deep Navy #1E3A5F) -->
+<!-- Application Structure Plan: Designed as a non-linear Executive Command Center & Interactive Audit Dashboard organized into 6 functional decision modules: (1) Brutal Verdict & Hybrid vs. Shorts-Only Math Simulator, (2) Niche Scorecard & Creator Pool Music-Tax Calculator, (3) 2025-2026 Case Study Outliers vs. Graveyard & #1/#2 Niche Blueprints, (4) Interactive YPP Inauthentic Content Readiness Auditor, (5) 45-Day Sprint Timeline & Live Kill/Pivot Triage Tool, and (6) Filterable US-Anchored Video Concept Vault. This task-driven flow prioritizes decision clarity over linear report scrolling, letting the creator stress-test assumptions before committing 45 days. -->
+<!-- Visualization & Content Choices: (1) Engaged vs. Raw Views & Hybrid Path Comparison -> Bar Chart (Chart.js Canvas) with interactive sliders to expose the 40-60% engaged-view penalty and 4,000-hr long-form asymmetry; (2) Niche Overall Score & Modeled US RPM -> Horizontal Bar Chart (Chart.js Canvas) paired with sortable matrix and interactive music-tax revenue calculator; (3) Winners vs. Graveyard Channel Performance -> Logarithmic Horizontal Bar Chart (Chart.js Canvas) contrasting viral outliers against 1K-view-jail channels; (4) 40-Day Sprint Cumulative Velocity Curve -> Dual-Trajectory Line Chart (Chart.js Canvas) mapping required daily engaged views vs. realistic power-law growth. Confirming zero SVG and zero Mermaid usage. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+  <header class="sticky top-0 z-50 bg-paper/95 backdrop-blur border-b border-borderwarm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-ink text-paper font-mono text-xs font-bold">27</span>
+          <div>
+            <span class="font-bold text-sm sm:text-base tracking-tight text-ink block leading-none">YPP Sprint Audit</span>
+            <span class="font-mono text-[11px] text-muted">Pre-Feb 1, 2027 Threshold Strategy</span>
+          </div>
+        </div>
+        <nav class="hidden lg:flex items-center gap-1 text-xs font-semibold">
+          <a href="#verdict" class="px-3 py-2 rounded-md text-muted hover:text-ink hover:bg-sand transition">1. Brutal Verdict</a>
+          <a href="#scorecard" class="px-3 py-2 rounded-md text-muted hover:text-ink hover:bg-sand transition">2. Niche & RPM Lab</a>
+          <a href="#blueprints" class="px-3 py-2 rounded-md text-muted hover:text-ink hover:bg-sand transition">3. #1 & #2 Blueprints</a>
+          <a href="#ypp-audit" class="px-3 py-2 rounded-md text-muted hover:text-ink hover:bg-sand transition">4. YPP Survival Audit</a>
+          <a href="#sprint" class="px-3 py-2 rounded-md text-muted hover:text-ink hover:bg-sand transition">5. 45-Day Checkpoints</a>
+          <a href="#concepts" class="px-3 py-2 rounded-md text-muted hover:text-ink hover:bg-sand transition">6. 10 US Hooks</a>
+        </nav>
+        <div class="flex items-center gap-2">
+          <span class="hidden sm:inline-block font-mono text-[11px] px-2.5 py-1 rounded bg-dangerbg text-danger font-semibold border border-danger/20">
+            Deadline: Jan 31, 2027
+          </span>
+        </div>
+      </div>
+      <div class="flex lg:hidden overflow-x-auto gap-2 pb-2.5 pt-1 text-xs font-semibold border-t border-borderwarm/60">
+        <a href="#verdict" class="shrink-0 px-2.5 py-1 rounded bg-sand text-ink">1. Verdict</a>
+        <a href="#scorecard" class="shrink-0 px-2.5 py-1 rounded bg-sand text-ink">2. Scorecard</a>
+        <a href="#blueprints" class="shrink-0 px-2.5 py-1 rounded bg-sand text-ink">3. Winners</a>
+        <a href="#ypp-audit" class="shrink-0 px-2.5 py-1 rounded bg-sand text-ink">4. YPP Audit</a>
+        <a href="#sprint" class="shrink-0 px-2.5 py-1 rounded bg-sand text-ink">5. Checkpoints</a>
+        <a href="#concepts" class="shrink-0 px-2.5 py-1 rounded bg-sand text-ink">6. 10 Hooks</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16">
+
+    <section class="bg-card border border-borderwarm rounded-2xl p-6 sm:p-10 editorial-shadow">
+      <div class="flex flex-wrap items-center gap-2 mb-4">
+        <span class="font-mono text-xs uppercase tracking-wider px-2.5 py-1 rounded bg-amberlight text-amberaccent font-bold">Evidence-Backed Research Audit</span>
+        <span class="font-mono text-xs text-muted">Start: Dec 2026 &bull; Hard Cutoff: Jan 31, 2027 (23:59 UTC)</span>
+      </div>
+      <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-ink leading-[1.08] tracking-tight max-w-4xl">
+        Is a 45-Day Faceless Shorts Monetization Sprint Worth Your Time Before the Feb 2027 Doubling?
+      </h1>
+      <p class="mt-4 text-base sm:text-lg text-muted max-w-3xl leading-relaxed">
+        An unfiltered statistical, policy, and niche-unit-economics audit for a solo US-focused faceless creator racing against YouTube’s February 1, 2027 threshold doubling (10M &rarr; 20M Shorts views; 4,000 &rarr; 8,000 watch hours) and the new 10M/90-day rolling Creator Pool payout floor.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+        <div class="bg-paper border border-borderwarm rounded-xl p-4">
+          <div class="font-mono text-xs text-muted uppercase">Pure Shorts Sprint Odds</div>
+          <div class="font-mono text-2xl sm:text-3xl font-bold text-danger mt-1">2% – 5%</div>
+          <p class="text-xs text-muted mt-1.5">Avg newcomer odds (10%–18% if disciplined &amp; iterating daily on retention).</p>
+        </div>
+        <div class="bg-paper border border-borderwarm rounded-xl p-4">
+          <div class="font-mono text-xs text-muted uppercase">True Raw View Target</div>
+          <div class="font-mono text-2xl sm:text-3xl font-bold text-ink mt-1">~20.0M</div>
+          <p class="text-xs text-muted mt-1.5">10M <em>Engaged</em> views requires 16.7M–25.0M raw public views (40%–60% ratio).</p>
+        </div>
+        <div class="bg-paper border border-borderwarm rounded-xl p-4">
+          <div class="font-mono text-xs text-muted uppercase">Effective Sprint Window</div>
+          <div class="font-mono text-2xl sm:text-3xl font-bold text-amberaccent mt-1">~40 Days</div>
+          <p class="text-xs text-muted mt-1.5">Must submit by Jan 15–20 to buffer Studio lag &amp; avoid 30-day rejection lockout.</p>
+        </div>
+        <div class="bg-paper border border-borderwarm rounded-xl p-4">
+          <div class="font-mono text-xs text-muted uppercase">Optimal Strategic Bet</div>
+          <div class="font-mono text-2xl sm:text-3xl font-bold text-pass mt-1">Tight Hybrid</div>
+          <p class="text-xs text-muted mt-1.5">Shorts for 1,000 subs + hook testing; 2x/wk 10-min videos for 4,000 watch hrs.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="verdict" class="scroll-mt-24 space-y-6">
+      <div class="max-w-3xl">
+        <span class="font-mono text-xs font-bold uppercase tracking-wider text-amberaccent">Section 01 &bull; Statistical Reality Check</span>
+        <h2 class="font-serif text-3xl sm:text-4xl text-ink mt-1">1. Executive Verdict: The Engaged-View Illusion &amp; Hybrid Math</h2>
+        <p class="text-sm sm:text-base text-muted mt-2 leading-relaxed">
+          This section breaks down why launching a zero-subscriber Shorts-only channel in December 2026 is a low-probability gamble, and demonstrates interactively why pairing daily Shorts with weekly 10-minute long-form expansions dramatically improves your odds of clearing YPP before February 1, 2027.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-card border border-borderwarm rounded-2xl p-6 editorial-shadow flex flex-col justify-between space-y-6">
+          <div>
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-base text-ink">Sprint Feasibility Simulator</h3>
+              <span class="font-mono text-xs px-2 py-0.5 rounded bg-sand text-muted">Interactive Model</span>
+            </div>
+            <p class="text-xs text-muted mt-1">Adjust your production output and realistic engaged-view ratio to calculate the per-video hurdle needed over 40 effective days.</p>
+
+            <div class="space-y-4 mt-5">
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span>Daily Shorts Output (for 40 effective days)</span>
+                  <span id="sim-shorts-per-day-val" class="font-mono text-amberaccent">1.5 Shorts/day (60 total)</span>
+                </div>
+                <input id="sim-shorts-per-day" type="range" min="1" max="2" step="0.25" value="1.5" class="w-full cursor-pointer" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span>Engaged-to-Raw View Ratio (Mar 2025 Rule)</span>
+                  <span id="sim-engaged-ratio-val" class="font-mono text-amberaccent">50% (20.0M raw needed)</span>
+                </div>
+                <input id="sim-engaged-ratio" type="range" min="35" max="65" step="5" value="50" class="w-full cursor-pointer" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span>Weekly Long-Form Expansions (10–12 min)</span>
+                  <span id="sim-longform-per-wk-val" class="font-mono text-navy">2 videos/wk (11 total)</span>
+                </div>
+                <input id="sim-longform-per-wk" type="range" min="0" max="3" step="1" value="2" class="w-full cursor-pointer" />
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-paper border border-borderwarm rounded-xl p-4 space-y-3">
+            <div class="flex justify-between items-center border-b border-borderwarm pb-2">
+              <span class="text-xs text-muted">Required Raw Views / Short:</span>
+              <span id="sim-req-raw-per-short" class="font-mono font-bold text-sm text-danger">333,333 views</span>
+            </div>
+            <div class="flex justify-between items-center border-b border-borderwarm pb-2">
+              <span class="text-xs text-muted">Required Views / Long-Form (6m AVD):</span>
+              <span id="sim-req-lf-per-vid" class="font-mono font-bold text-sm text-pass">3,636 views</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-xs text-muted">Post-Feb 2027 Daily Rolling Floor:</span>
+              <span id="sim-rolling-floor" class="font-mono font-bold text-xs text-ink">222,222 raw views/day</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-card border border-borderwarm rounded-2xl p-6 editorial-shadow flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="font-bold text-base text-ink">Per-Upload View Hurdle: Shorts-Only vs. Long-Form Path</h3>
+              <span class="font-mono text-[11px] text-muted">Log Scale Comparison</span>
+            </div>
+            <p class="text-xs text-muted mb-4">
+              Metricool's 2026 benchmark puts the average Short at <strong>647 views</strong> (15,160 for accounts &lt;5K subs). Clearing 4,000 watch hours requires just <strong>40,000 total long-form views</strong> at a 6-minute AVD—an orders-of-magnitude easier hurdle.
+            </p>
+          </div>
+          <div class="chart-container">
+            <canvas id="verdictChart"></canvas>
+          </div>
+          <div class="mt-4 pt-3 border-t border-borderwarm grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="bg-sand/70 p-2.5 rounded-lg">
+              <span class="font-bold text-ink block">1. First-Frame Trap</span>
+              <span class="text-muted">Public views count frame 1; YPP only counts <em>Engaged</em> views (~40–60%).</span>
+            </div>
+            <div class="bg-sand/70 p-2.5 rounded-lg">
+              <span class="font-bold text-ink block">2. Feb 1 Review Risk</span>
+              <span class="text-muted">Pending applications on Feb 1 risk evaluation under 20M/8,000h rules.</span>
+            </div>
+            <div class="bg-sand/70 p-2.5 rounded-lg">
+              <span class="font-bold text-ink block">3. 10M/90d Payout Cliff</span>
+              <span class="text-muted">Drop below 111.1K engaged views/day and Shorts payouts pause at $0.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="scorecard" class="scroll-mt-24 space-y-6">
+      <div class="max-w-3xl">
+        <span class="font-mono text-xs font-bold uppercase tracking-wider text-amberaccent">Section 02 &bull; Niche Economics &amp; Music Tax</span>
+        <h2 class="font-serif text-3xl sm:text-4xl text-ink mt-1">2. Head-to-Head Niche Scorecard &amp; Revenue Lab</h2>
+        <p class="text-sm sm:text-base text-muted mt-2 leading-relaxed">
+          Compare all five candidate niches plus two uncovered sleeper categories scored across Tier-1 US audience lock-in, solo production speed, YPP policy safety, and 2027 sustainability. Use the interactive Creator Pool simulator below to see how licensed music and Q1 ad seasonality impact your actual take-home pay.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-card border border-borderwarm rounded-2xl p-6 editorial-shadow flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="font-bold text-base text-ink">Niche Overall Viability &amp; Modeled US Shorts RPM</h3>
+              <div class="flex gap-1.5">
+                <button id="btn-chart-score" class="px-2.5 py-1 text-xs font-semibold rounded border border-borderwarm tab-active transition">Overall Score (/100)</button>
+                <button id="btn-chart-rpm" class="px-2.5 py-1 text-xs font-semibold rounded border border-borderwarm bg-paper text-ink hover:bg-sand transition">Midpoint US RPM ($)</button>
+              </div>
+            </div>
+            <p class="text-xs text-muted mb-4">
+              Triangulated from vidIQ US category calculators, AIR Media-Tech benchmarks, and geographic search-leakage adjustments (assuming zero licensed music).
+            </p>
+          </div>
+          <div class="chart-container">
+            <canvas id="nicheChart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-card border border-borderwarm rounded-2xl p-6 editorial-shadow flex flex-col justify-between space-y-5">
+          <div>
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-base text-ink">Creator Pool &amp; Music Tax Simulator</h3>
+              <span class="font-mono text-xs px-2 py-0.5 rounded bg-amberlight text-amberaccent font-semibold">45% Pool Math</span>
+            </div>
+            <p class="text-xs text-muted mt-1">
+              Music licensing is carved out <em>before</em> your 45% creator share is calculated. Using 1 track forfeits 50% of pool allocation; 2 tracks forfeit 66.7%.
+            </p>
+
+            <div class="space-y-4 mt-4">
+              <div>
+                <label for="calc-niche" class="block text-xs font-semibold mb-1">Select Niche Category</label>
+                <select id="calc-niche" class="w-full bg-paper border border-borderwarm rounded-lg px-3 py-2 text-xs font-semibold text-ink focus:outline-none focus:border-amberaccent">
+                  <option value="0.22" data-low="0.14" data-high="0.30">1. Business Blunders &amp; Brand Wars ($0.14–$0.30 RPM)</option>
+                  <option value="0.16" data-low="0.10" data-high="0.24">Sleeper 2: US Courtroom &amp; Law ($0.10–$0.24 RPM)</option>
+                  <option value="0.15" data-low="0.09" data-high="0.22">Sleeper 1: Aviation &amp; Engineering ($0.09–$0.22 RPM)</option>
+                  <option value="0.14" data-low="0.08" data-high="0.20">4. AI, Tech &amp; Internet Culture ($0.08–$0.20 RPM)</option>
+                  <option value="0.13" data-low="0.08" data-high="0.19">3. Dark History &amp; Psychology ($0.08–$0.19 RPM)</option>
+                  <option value="0.12" data-low="0.07" data-high="0.18">2. 3D/Stylized Micro-Science ($0.07–$0.18 RPM)</option>
+                  <option value="0.08" data-low="0.04" data-high="0.13">5. Animated Micro-Comedy ($0.04–$0.13 RPM)</option>
+                </select>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span>Monthly Engaged Shorts Views</span>
+                  <span id="calc-views-val" class="font-mono text-amberaccent">5.0M Engaged (~10M Raw)</span>
+                </div>
+                <input id="calc-views" type="range" min="1" max="15" step="0.5" value="5" class="w-full cursor-pointer" />
+              </div>
+
+              <div>
+                <span class="block text-xs font-semibold mb-1.5">Licensed Commercial Music Tracks Used</span>
+                <div class="grid grid-cols-3 gap-2">
+                  <button type="button" data-music="1" class="music-btn tab-active py-2 px-2 rounded-lg border border-borderwarm text-xs font-semibold text-center transition">0 Tracks (100%)</button>
+                  <button type="button" data-music="0.5" class="music-btn bg-paper hover:bg-sand py-2 px-2 rounded-lg border border-borderwarm text-xs font-semibold text-center transition">1 Track (-50%)</button>
+                  <button type="button" data-music="0.333" class="music-btn bg-paper hover:bg-sand py-2 px-2 rounded-lg border border-borderwarm text-xs font-semibold text-center transition">2 Tracks (-66.7%)</button>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between bg-paper border border-borderwarm rounded-lg px-3 py-2">
+                <div>
+                  <span class="text-xs font-semibold text-ink block">Apply Q1 Jan Ad-Reset Compression (-34%)</span>
+                  <span class="text-[11px] text-muted">AIR Media-Tech documented 34% RPM drop Nov &rarr; Jan</span>
+                </div>
+                <input id="calc-q1" type="checkbox" class="w-4 h-4 accent-amberaccent cursor-pointer" />
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-ink text-paper rounded-xl p-4">
+            <div class="flex justify-between items-baseline">
+              <span class="font-mono text-xs text-stone-300 uppercase">Estimated Monthly Payout</span>
+              <span id="calc-floor-badge" class="font-mono text-[11px] px-2 py-0.5 rounded bg-pass/20 text-green-300">Above 3.33M/mo Floor</span>
+            </div>
+            <div id="calc-payout" class="font-mono text-3xl font-bold text-amber-300 mt-1">$700 – $1,500</div>
+            <div id="calc-effective-rpm" class="font-mono text-xs text-stone-300 mt-1">Effective US RPM: $0.14 – $0.30 (Mid $0.22)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-card border border-borderwarm rounded-2xl overflow-hidden editorial-shadow">
+        <div class="p-4 sm:p-6 border-b border-borderwarm flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-bold text-base text-ink">Complete 7-Niche Stress-Test Matrix</h3>
+            <p class="text-xs text-muted">Click column headers or filter to inspect US audience pull, solo speed, and YPP safety ratings.</p>
+          </div>
+          <div class="flex gap-2">
+            <select id="table-sort" class="bg-paper border border-borderwarm rounded-lg px-3 py-1.5 text-xs font-semibold text-ink">
+              <option value="score">Sort by: Overall Score (High &rarr; Low)</option>
+              <option value="rpm">Sort by: Modeled Mid RPM (High &rarr; Low)</option>
+              <option value="us">Sort by: US Audience Pull (High &rarr; Low)</option>
+              <option value="safety">Sort by: YPP Approval Safety (High &rarr; Low)</option>
+            </select>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-sand/80 border-b border-borderwarm font-mono text-[11px] uppercase text-muted">
+                <th class="py-3 px-4">Niche</th>
+                <th class="py-3 px-3">Breakout</th>
+                <th class="py-3 px-3">US Pull</th>
+                <th class="py-3 px-3">US RPM (No Music)</th>
+                <th class="py-3 px-3">Rev @ 5M / 10M</th>
+                <th class="py-3 px-3">Solo Speed</th>
+                <th class="py-3 px-3">YPP Safety</th>
+                <th class="py-3 px-3">Saturation</th>
+                <th class="py-3 px-4 text-right">Score</th>
+              </tr>
+            </thead>
+            <tbody id="niche-table-body" class="divide-y divide-borderwarm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="blueprints" class="scroll-mt-24 space-y-6">
+      <div class="max-w-3xl">
+        <span class="font-mono text-xs font-bold uppercase tracking-wider text-amberaccent">Section 03 &bull; Survivorship Bias &amp; Execution Playbook</span>
+        <h2 class="font-serif text-3xl sm:text-4xl text-ink mt-1">3. Case Study Reality Check &amp; #1 / #2 Niche Blueprints</h2>
+        <p class="text-sm sm:text-base text-muted mt-2 leading-relaxed">
+          To eliminate survivorship bias, we audited both 2025–2026 breakout channels and high-volume channels trapped under 2,500 views/video—plus hidden statistical traps like extreme power-law skew and rebranded channels. Explore the data below, then switch between the #1 Winner and #2 Backup blueprints.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 bg-card border border-borderwarm rounded-2xl p-6 editorial-shadow flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-base text-ink">2025–2026 Faceless Channels: Outliers vs. "View Jail"</h3>
+            <p class="text-xs text-muted mb-4">
+              Average views per Short across verified 2025–2026 US faceless channels. High upload volume alone (e.g., <em>The Justice Desk</em> with 1,897 uploads) cannot rescue generic AI packaging.
+            </p>
+          </div>
+          <div class="chart-container">
+            <canvas id="caseStudyChart"></canvas>
+          </div>
+          <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="bg-dangerbg/60 border border-danger/20 p-3 rounded-xl">
+              <span class="font-bold text-danger block">Trap 1: Power-Law Skew (AiEngineer)</span>
+              <span class="text-ink/80">52.5M total views, but <strong>3 early videos = 94.7%</strong> of traffic; 40+ later uploads sit at 11K–36K. Fatal under the 10M/90d floor.</span>
+            </div>
+            <div class="bg-warnbg/70 border border-amberaccent/20 p-3 rounded-xl">
+              <span class="font-bold text-amberaccent block">Trap 2: Rebrand Illusion (Business Uncovered)</span>
+              <span class="text-ink/80">124.3M lifetime views, but top hits (55.5M, 17.2M) were 2025 music-ranking Shorts before pivoting to business.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-card border border-borderwarm rounded-2xl p-6 editorial-shadow flex flex-col">
+          <div class="flex gap-2 mb-5">
+            <button id="btn-blueprint-1" class="flex-1 py-2.5 px-3 rounded-xl border border-borderwarm text-xs sm:text-sm font-bold tab-active transition">
+              #1 Winner: US Business Blunders
+            </button>
+            <button id="btn-blueprint-2" class="flex-1 py-2.5 px-3 rounded-xl border border-borderwarm bg-paper text-ink text-xs sm:text-sm font-bold hover:bg-sand transition">
+              #2 Backup: Aviation &amp; Engineering
+            </button>
+          </div>
+
+          <div id="blueprint-1-content" class="space-y-4 flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-borderwarm">
+              <div>
+                <h3 class="font-bold text-lg text-ink">US Business Blunders, Brand Wars &amp; Retail Mysteries</h3>
+                <p class="text-xs text-muted">Score: 86/100 &bull; Mid US RPM: $0.22 &bull; 60–90 min Solo CapCut Workflow</p>
+              </div>
+              <span class="font-mono text-xs px-2.5 py-1 rounded bg-passbg text-pass font-bold">Highest ROI</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="bg-paper border border-borderwarm p-3 rounded-xl">
+                <span class="font-bold text-ink block mb-1">1. Specific Paradox (0:00–0:03)</span>
+                <span class="text-muted">Drop straight into an exact date, dollar loss, or corporate contradiction (e.g., Gillette 1895 dull blade &rarr; $57B P&amp;G buyout).</span>
+              </div>
+              <div class="bg-paper border border-borderwarm p-3 rounded-xl">
+                <span class="font-bold text-ink block mb-1">2. Paper-and-Receipt Visuals</span>
+                <span class="text-muted">Use cream backgrounds, highlighted headlines, store maps, and animated dollar counters—never glossy AI portraits.</span>
+              </div>
+              <div class="bg-paper border border-borderwarm p-3 rounded-xl">
+                <span class="font-bold text-ink block mb-1">3. Single Causal Mechanism</span>
+                <span class="text-muted">Deliver one sharp unit-economic insight (e.g., Dunkin' earns 55% from coffee vs. Krispy Kreme's low-margin donuts).</span>
+              </div>
+              <div class="bg-paper border border-borderwarm p-3 rounded-xl">
+                <span class="font-bold text-ink block mb-1">4. Own-Voice Clone / Dry Cadence</span>
+                <span class="text-muted">Clone your own voice (no AI disclosure needed) or direct a skeptical documentary tone to avoid robotic swipes.</span>
+              </div>
+            </div>
+
+            <div class="bg-sand/60 rounded-xl p-3.5">
+              <span class="font-mono text-[11px] font-bold uppercase text-muted block mb-2">Verified Reference Channels to Study</span>
+              <ul class="space-y-1.5 text-xs">
+                <li><strong>PureBusiness (@purebusinesshorts):</strong> 128.5M views / 467 Shorts (275K avg). Study <em>Gillette</em> (9.96M) &amp; <em>Liquid Death</em> (4.99M).</li>
+                <li><strong>Enzo (@enzo-co):</strong> 322.7M views / 49 videos (6.59M avg). Gold standard for household brand visual pacing.</li>
+                <li><strong>Peralonomics &amp; Daily Money Brief:</strong> Study <em>Krispy Kreme</em> (777K), <em>Costco Fries</em> (556K), and <em>Costco vs Sam's Club</em> (2.5M in 7 days).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div id="blueprint-2-content" class="space-y-4 flex-1 hidden">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-borderwarm">
+              <div>
+                <h3 class="font-bold text-lg text-ink">US Aviation Close Calls &amp; Engineering Disasters</h3>
+                <p class="text-xs text-muted">Score: 80/100 &bull; Mid US RPM: $0.15 &bull; 75–90 min Solo Workflow</p>
+              </div>
+              <span class="font-mono text-xs px-2.5 py-1 rounded bg-navylight text-navy font-bold">Day 15 Pivot Target</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="bg-paper border border-borderwarm p-3 rounded-xl">
+                <span class="font-bold text-ink block mb-1">1. Public-Domain NTSB Diagrams</span>
+                <span class="text-muted">Combine official NTSB flight-path maps, Google Earth 3D zoom-ins, and clean technical callouts in CapCut.</span>
+              </div>
+              <div class="bg-paper border border-borderwarm p-3 rounded-xl">
+                <span class="font-bold text-ink block mb-1">2. High Adult US Pull (8.0/10)</span>
+                <span class="text-muted">Attracts high-income US engineering, aviation, and logistics viewers ($900–$2,200 at 10M engaged views).</span>
+              </div>
+              <div class="bg-paper border border-borderwarm p-3 rounded-xl">
+                <span class="font-bold text-ink block mb-1">3. Avoid Absurd AI Shock-Bait</span>
+                <span class="text-muted">Do not copy fake FlightRadar gags ("Police Chase Bus Through Airport") which trigger Inauthentic Content flags.</span>
+              </div>
+              <div class="bg-paper border border-borderwarm p-3 rounded-xl">
+                <span class="font-bold text-ink block mb-1">4. Clean Long-Form Compilations</span>
+                <span class="text-muted">Group four 60-second aviation close calls into a 10-minute "4 Times Pilots Saved Impossible Flights" episode.</span>
+              </div>
+            </div>
+
+            <div class="bg-sand/60 rounded-xl p-3.5">
+              <span class="font-mono text-[11px] font-bold uppercase text-muted block mb-2">Verified Reference Channels to Study</span>
+              <ul class="space-y-1.5 text-xs">
+                <li><strong>FarFlight (@farflight):</strong> Launched Jan 2025; 508.6M views across 298 Shorts (1.71M avg views, ~$2,709/mo vidIQ est).</li>
+                <li><strong>Top Vault (@topvault94):</strong> Launched June 2026; hit 39.8M views in just 38 videos (1.05M avg views).</li>
+                <li><strong>Quirksea (@quirksea):</strong> 338.9M views covering maritime logistics and heavy engineering systems.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ypp-audit" class="scroll-mt-24 space-y-6">
+      <div class="max-w-3xl">
+        <span class="font-mono text-xs font-bold uppercase tracking-wider text-amberaccent">Section 04 &bull; Policy &amp; Human Review Compliance</span>
+        <h2 class="font-serif text-3xl sm:text-4xl text-ink mt-1">4. YPP Monetization Survival Checklist</h2>
+        <p class="text-sm sm:text-base text-muted mt-2 leading-relaxed">
+          Failing your first human review triggers a mandatory <strong>30-day reapplication lockout</strong> (90 days on a rejected appeal), pushing a January applicant straight past the February 1, 2027 threshold doubling. Audit your channel against YouTube's July 2026 reorganized <em>Inauthentic Content</em> rules before clicking Apply.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-card border border-borderwarm rounded-2xl p-6 editorial-shadow">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-borderwarm">
+            <div>
+              <h3 class="font-bold text-base text-ink">Pre-Submission First-Try Approval Auditor</h3>
+              <p class="text-xs text-muted">Check off each compliance standard as you implement it on your channel.</p>
+            </div>
+            <div class="text-right">
+              <span id="audit-score-badge" class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-dangerbg text-danger">0 / 8 Passed (High Rejection Risk)</span>
+            </div>
+          </div>
+
+          <div id="audit-checklist" class="divide-y divide-borderwarm mt-2">
+            <label class="flex items-start gap-3 py-3 cursor-pointer">
+              <input type="checkbox" class="audit-item mt-1 w-4 h-4 accent-pass cursor-pointer" />
+              <div class="text-xs">
+                <span class="font-bold text-ink block">1. Pass the "Title Swap Test" Across Your Last 10 Uploads</span>
+                <span class="text-muted">Swapping titles between any two Shorts must immediately feel wrong—proving distinct storylines, pacing, and custom visuals rather than an automated template.</span>
+              </div>
+            </label>
+            <label class="flex items-start gap-3 py-3 cursor-pointer">
+              <input type="checkbox" class="audit-item mt-1 w-4 h-4 accent-pass cursor-pointer" />
+              <div class="text-xs">
+                <span class="font-bold text-ink block">2. Rotate Durations &amp; Pacing Structures</span>
+                <span class="text-muted">Vary between 35s paradoxes, 55s brand rivalries, and 75s timeline breakdowns while preserving brand typography so reviewers don't flag mass-produced uniformity.</span>
+              </div>
+            </label>
+            <label class="flex items-start gap-3 py-3 cursor-pointer">
+              <input type="checkbox" class="audit-item mt-1 w-4 h-4 accent-pass cursor-pointer" />
+              <div class="text-xs">
+                <span class="font-bold text-ink block">3. Original Researched Scripts + Cited Primary Sources</span>
+                <span class="text-muted">Never read Wikipedia or news articles verbatim with TTS (classified as Reused Content). Cite SEC filings, dates, and historical records in descriptions.</span>
+              </div>
+            </label>
+            <label class="flex items-start gap-3 py-3 cursor-pointer">
+              <input type="checkbox" class="audit-item mt-1 w-4 h-4 accent-pass cursor-pointer" />
+              <div class="text-xs">
+                <span class="font-bold text-ink block">4. Transformative Layering Over Every Archival Clip</span>
+                <span class="text-muted">Keep third-party commercial/news clips to 2–4 seconds with continuous analytical voiceover, zoom motion, highlighted callouts, and custom graphics.</span>
+              </div>
+            </label>
+            <label class="flex items-start gap-3 py-3 cursor-pointer">
+              <input type="checkbox" class="audit-item mt-1 w-4 h-4 accent-pass cursor-pointer" />
+              <div class="text-xs">
+                <span class="font-bold text-ink block">5. Zero AI "Financial Advisor / Lawyer / Doctor" Personas</span>
+                <span class="text-muted">July 2026 Inauthentic Content rules ban synthetic experts on sensitive topics. Narrate strictly as a brand historian—never give stock or tax advice.</span>
+              </div>
+            </label>
+            <label class="flex items-start gap-3 py-3 cursor-pointer">
+              <input type="checkbox" class="audit-item mt-1 w-4 h-4 accent-pass cursor-pointer" />
+              <div class="text-xs">
+                <span class="font-bold text-ink block">6. Accurate Altered/Synthetic Content Label Usage</span>
+                <span class="text-muted">Tick "Yes" in Studio <em>only</em> when realistic visuals depict real people saying/doing fake things or realistic fake events. Own-voice clones &amp; stylized graphics require no label.</span>
+              </div>
+            </label>
+            <label class="flex items-start gap-3 py-3 cursor-pointer">
+              <input type="checkbox" class="audit-item mt-1 w-4 h-4 accent-pass cursor-pointer" />
+              <div class="text-xs">
+                <span class="font-bold text-ink block">7. Zero Licensed Music, Zero Content ID Claims, Zero Deleted Viral Videos</span>
+                <span class="text-muted">Shorts &gt;60s with Content ID claims are blocked globally; deleting videos strips their engaged views from your Earn tab counter.</span>
+              </div>
+            </label>
+            <label class="flex items-start gap-3 py-3 cursor-pointer">
+              <input type="checkbox" class="audit-item mt-1 w-4 h-4 accent-pass cursor-pointer" />
+              <div class="text-xs">
+                <span class="font-bold text-ink block">8. Transparent Human "About" Section + No-VPN AdSense Hygiene</span>
+                <span class="text-muted">Explain your independent research and editing workflow in About, disable VPNs during Step 2 AdSense linking, and archive raw CapCut project files for appeals.</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-6">
+          <div class="bg-card border border-borderwarm rounded-2xl p-6 editorial-shadow">
+            <h3 class="font-bold text-base text-ink">July 2026 "Inauthentic Content" 3 Enforcement Pillars</h3>
+            <p class="text-xs text-muted mt-1 mb-4">Human reviewers inspect your channel theme, top videos, newest videos, and watch-time drivers against these three triggers:</p>
+            <div class="space-y-3 text-xs">
+              <div class="p-3 rounded-xl bg-paper border border-borderwarm">
+                <span class="font-mono font-bold text-danger block">PILLAR 1: Generic or Repetitive Content</span>
+                <span class="text-muted">Static AI image slideshows with scrolling captions or interchangeable scripts stamped from a single template.</span>
+              </div>
+              <div class="p-3 rounded-xl bg-paper border border-borderwarm">
+                <span class="font-mono font-bold text-danger block">PILLAR 2: Unsatisfying or Off-Putting Content</span>
+                <span class="text-muted">Emotionally manipulative formulas, fake distress, or unrelated AI shock-bait clips stitched together for clicks.</span>
+              </div>
+              <div class="p-3 rounded-xl bg-paper border border-borderwarm">
+                <span class="font-mono font-bold text-danger block">PILLAR 3: AI Personas on Sensitive Topics</span>
+                <span class="text-muted">Synthetic avatars posing as credentialed doctors, lawyers, or financial advisors. <em>Note: Pasting a "Section 107 Fair Use" disclaimer offers zero protection.</em></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-card border border-borderwarm rounded-2xl p-6 editorial-shadow">
+            <h3 class="font-bold text-base text-ink">Interactive "Title Swap Test" Simulator</h3>
+            <p class="text-xs text-muted mt-1 mb-3">Compare how a human YPP reviewer sees a rejected template channel vs. an approved editorial channel:</p>
+            <div class="flex gap-2 mb-3">
+              <button id="btn-swap-bad" class="flex-1 py-1.5 px-2 rounded border border-borderwarm text-xs font-bold bg-dangerbg text-danger">Rejected AI Slop Grid</button>
+              <button id="btn-swap-good" class="flex-1 py-1.5 px-2 rounded border border-borderwarm text-xs font-bold bg-paper text-ink">Approved Editorial Grid</button>
+            </div>
+            <div id="swap-preview" class="bg-paper border border-borderwarm rounded-xl p-3.5 text-xs space-y-2">
+              <div class="font-mono text-[11px] text-danger font-bold">VERDICT: REJECTED (Generic/Repetitive)</div>
+              <ul class="space-y-1 text-muted">
+                <li>&bull; "3 Dark Psychology Tricks CEOs Use" (45s, Midjourney suit portrait + stock captions)</li>
+                <li>&bull; "3 Dark Psychology Tricks Billionaires Use" (45s, identical suit portrait + stock captions)</li>
+                <li>&bull; "3 Dark Psychology Tricks Brands Use" (45s, identical suit portrait + stock captions)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sprint" class="scroll-mt-24 space-y-6">
+      <div class="max-w-3xl">
+        <span class="font-mono text-xs font-bold uppercase tracking-wider text-amberaccent">Section 05 &bull; Operational Execution &amp; Triage</span>
+        <h2 class="font-serif text-3xl sm:text-4xl text-ink mt-1">5. 45-Day Sprint Plan with Kill/Pivot Checkpoints</h2>
+        <p class="text-sm sm:text-base text-muted mt-2 leading-relaxed">
+          Execute a <strong>40-Day Sprint + 5-to-11-Day Submission Buffer</strong> (Dec 6, 2026 &rarr; Jan 15–20, 2027) on a Tight-Niche Hybrid cadence. Select each checkpoint below to inspect exact operational targets, or plug your live YouTube Studio <em>Insights &rarr; Advanced Mode</em> numbers into the triage tool.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-card border border-borderwarm rounded-2xl p-6 editorial-shadow flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="font-bold text-base text-ink">40-Day Cumulative Engaged Views Trajectory</h3>
+              <span class="font-mono text-[11px] text-muted">Track "Engaged Views" in Studio Insights</span>
+            </div>
+            <p class="text-xs text-muted mb-4">
+              Because Shorts grow via power-law breakout spikes rather than straight lines, hitting 10M engaged views requires crossing <strong>2.5M engaged views by Day 25</strong> with active daily pace &ge;150K–200K/day.
+            </p>
+          </div>
+          <div class="chart-container">
+            <canvas id="sprintChart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-card border border-borderwarm rounded-2xl p-6 editorial-shadow flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-base text-ink">Live Checkpoint Diagnostic Triage</h3>
+              <span class="font-mono text-xs px-2 py-0.5 rounded bg-sand text-ink">Go / Pivot Tool</span>
+            </div>
+            <p class="text-xs text-muted mt-1">Enter your current Studio metrics to get an immediate Green, Yellow, or Red operational order.</p>
+
+            <div class="space-y-3 mt-4">
+              <div>
+                <label for="triage-day" class="block text-xs font-semibold mb-1">Current Sprint Checkpoint</label>
+                <select id="triage-day" class="w-full bg-paper border border-borderwarm rounded-lg px-3 py-2 text-xs font-semibold text-ink">
+                  <option value="7">Day 7 (Hook &amp; Format Validation: 7–10 Shorts)</option>
+                  <option value="14">Day 14 (Breakout Velocity Gate: 18–24 Shorts)</option>
+                  <option value="25">Day 25 (Path Selection Gate: 35–45 Shorts)</option>
+                  <option value="40">Day 40 (Jan 15–20 Submission Buffer Gate)</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="triage-stw" class="block text-xs font-semibold mb-1">Stayed-to-Watch (%)</label>
+                  <input id="triage-stw" type="number" min="10" max="100" value="72" class="w-full bg-paper border border-borderwarm rounded-lg px-3 py-2 font-mono text-xs font-bold text-ink" />
+                </div>
+                <div>
+                  <label for="triage-apv" class="block text-xs font-semibold mb-1">Avg % Viewed (50–60s)</label>
+                  <input id="triage-apv" type="number" min="10" max="150" value="84" class="w-full bg-paper border border-borderwarm rounded-lg px-3 py-2 font-mono text-xs font-bold text-ink" />
+                </div>
+              </div>
+
+              <div>
+                <label for="triage-views" class="block text-xs font-semibold mb-1">Cumulative Engaged Shorts Views (or Peak Raw View)</label>
+                <input id="triage-views" type="number" min="0" step="1000" value="45000" class="w-full bg-paper border border-borderwarm rounded-lg px-3 py-2 font-mono text-xs font-bold text-ink" />
+              </div>
+            </div>
+          </div>
+
+          <div id="triage-output" class="mt-4 rounded-xl p-4 bg-passbg border border-pass/30 text-xs space-y-1.5">
+            <div class="font-mono font-bold text-pass uppercase">GREEN LIGHT: DOUBLE DOWN</div>
+            <p class="text-ink leading-relaxed">
+              Your hook holds &ge;70% Stayed-to-Watch and &ge;80% APV while breaking out of 15K–30K view jail. Scale to 1.5–2 Shorts/day immediately and expand your top 2 Shorts into 10-minute long-form episodes.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-card border border-borderwarm rounded-2xl p-6 editorial-shadow">
+        <div class="flex flex-wrap gap-2 mb-5 border-b border-borderwarm pb-4">
+          <button type="button" data-cp="day7" class="cp-tab tab-active px-4 py-2 rounded-lg border border-borderwarm text-xs font-bold transition">Day 7: Hook Gate</button>
+          <button type="button" data-cp="day14" class="cp-tab bg-paper hover:bg-sand px-4 py-2 rounded-lg border border-borderwarm text-xs font-bold transition">Day 14: Breakout Gate</button>
+          <button type="button" data-cp="day25" class="cp-tab bg-paper hover:bg-sand px-4 py-2 rounded-lg border border-borderwarm text-xs font-bold transition">Day 25: Path Selection</button>
+          <button type="button" data-cp="day40" class="cp-tab bg-paper hover:bg-sand px-4 py-2 rounded-lg border border-borderwarm text-xs font-bold transition">Day 40: Submission Buffer</button>
+        </div>
+        <div id="cp-detail-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs"></div>
+      </div>
+    </section>
+
+    <section id="concepts" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="max-w-3xl">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-amberaccent">Section 06 &bull; Ready-to-Script Production Queue</span>
+          <h2 class="font-serif text-3xl sm:text-4xl text-ink mt-1">6. First 10 Proven US-Anchored Video Concepts</h2>
+          <p class="text-sm sm:text-base text-muted mt-2 leading-relaxed">
+            Ten validated US consumer-brand stories engineered to prevent Tier-3 RPM leakage, modeled on 2026 breakout patterns (<em>PureBusiness</em>, <em>Peralonomics</em>, <em>Daily Money Brief</em>), and built for a 60–90 minute solo CapCut workflow with zero licensed music.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-cat="all" class="concept-filter tab-active px-3 py-1.5 rounded-lg border border-borderwarm text-xs font-semibold transition">All (10)</button>
+          <button type="button" data-cat="Retail" class="concept-filter bg-card hover:bg-sand px-3 py-1.5 rounded-lg border border-borderwarm text-xs font-semibold transition">Retail &amp; Food</button>
+          <button type="button" data-cat="Moat" class="concept-filter bg-card hover:bg-sand px-3 py-1.5 rounded-lg border border-borderwarm text-xs font-semibold transition">Disruption &amp; Moats</button>
+          <button type="button" data-cat="Rivalry" class="concept-filter bg-card hover:bg-sand px-3 py-1.5 rounded-lg border border-borderwarm text-xs font-semibold transition">Brand Wars &amp; Blunders</button>
+        </div>
+      </div>
+
+      <div id="concepts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-borderwarm bg-sand/50 mt-16 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+      <div>
+        <strong class="text-ink">Late-2026 YouTube Monetization Sprint Audit</strong> &bull; Synthesized from vidIQ category benchmarks, AIR Media-Tech, Metricool, Socialinsider, and YouTube YPP policy documentation.
+      </div>
+      <div class="font-mono text-[11px]">
+        Target Submission: Jan 15–20, 2027 &bull; Hard Cutoff: Jan 31, 2027
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const wrapLabel = (label, maxChars = 16) => {
+      if (label.length <= maxChars) return label;
+      const words = label.split(' ');
+      const lines = [];
+      let current = '';
+      words.forEach(word => {
+        if ((current + ' ' + word).trim().length <= maxChars) {
+          current = (current + ' ' + word).trim();
+        } else {
+          if (current) lines.push(current);
+          current = word;
+        }
+      });
+      if (current) lines.push(current);
+      return lines;
+    };
+
+    const nicheData = [
+      {
+        name: '1. Business Blunders & Brand Wars',
+        shortName: 'Business Blunders',
+        breakout: '7.5 / 10',
+        usPull: 9.0,
+        rpmLow: 0.14,
+        rpmMid: 0.22,
+        rpmHigh: 0.30,
+        rev5M: '$700–$1,500',
+        rev10M: '$1,400–$3,000',
+        speed: '8.5 / 10 (60–90m)',
+        safety: 8.5,
+        saturation: 'Med–High',
+        score: 86,
+        highlight: true
+      },
+      {
+        name: 'Sleeper 1: Aviation & Engineering',
+        shortName: 'Aviation & Eng.',
+        breakout: '8.5 / 10',
+        usPull: 8.0,
+        rpmLow: 0.09,
+        rpmMid: 0.15,
+        rpmHigh: 0.22,
+        rev5M: '$450–$1,100',
+        rev10M: '$900–$2,200',
+        speed: '7.5 / 10 (75–90m)',
+        safety: 7.5,
+        saturation: 'Medium',
+        score: 80,
+        highlight: false
+      },
+      {
+        name: 'Sleeper 2: US Courtroom & Law',
+        shortName: 'US Courtroom Law',
+        breakout: '8.5 / 10',
+        usPull: 9.5,
+        rpmLow: 0.10,
+        rpmMid: 0.16,
+        rpmHigh: 0.24,
+        rev5M: '$500–$1,200',
+        rev10M: '$1,000–$2,400',
+        speed: '7.5 / 10',
+        safety: 5.5,
+        saturation: 'High',
+        score: 74,
+        highlight: false
+      },
+      {
+        name: '2. 3D/Stylized Micro-Science',
+        shortName: '3D Micro-Science',
+        breakout: '9.0 / 10',
+        usPull: 5.5,
+        rpmLow: 0.07,
+        rpmMid: 0.12,
+        rpmHigh: 0.18,
+        rev5M: '$350–$900',
+        rev10M: '$700–$1,800',
+        speed: '4.5 / 10 (Slow)',
+        safety: 7.0,
+        saturation: 'High',
+        score: 69,
+        highlight: false
+      },
+      {
+        name: '4. AI, Tech & Internet Culture',
+        shortName: 'AI & Tech Culture',
+        breakout: '7.0 / 10',
+        usPull: 6.5,
+        rpmLow: 0.08,
+        rpmMid: 0.14,
+        rpmHigh: 0.20,
+        rev5M: '$400–$1,000',
+        rev10M: '$800–$2,000',
+        speed: '8.0 / 10',
+        safety: 6.0,
+        saturation: 'Very High',
+        score: 66,
+        highlight: false
+      },
+      {
+        name: '3. Dark History & Psychology',
+        shortName: 'Dark History/Psych',
+        breakout: '6.5 / 10',
+        usPull: 6.0,
+        rpmLow: 0.08,
+        rpmMid: 0.13,
+        rpmHigh: 0.19,
+        rev5M: '$400–$950',
+        rev10M: '$800–$1,900',
+        speed: '9.0 / 10',
+        safety: 4.5,
+        saturation: 'Extreme',
+        score: 58,
+        highlight: false
+      },
+      {
+        name: '5. Animated Micro-Comedy',
+        shortName: 'Animated Comedy',
+        breakout: '8.0 / 10',
+        usPull: 4.5,
+        rpmLow: 0.04,
+        rpmMid: 0.08,
+        rpmHigh: 0.13,
+        rev5M: '$200–$650',
+        rev10M: '$400–$1,300',
+        speed: '3.0 / 10 (Unsust.)',
+        safety: 8.0,
+        saturation: 'Very High',
+        score: 54,
+        highlight: false
+      }
+    ];
+
+    const checkpointData = {
+      day7: {
+        output: '7–10 Shorts + 2 Long-Form Videos',
+        green: 'Stayed-to-Watch ≥70% on top 3 Shorts; APV (50–60s) ≥80%; Engaged/Raw ratio ≥50%; ≥2 Shorts break past 15K–30K raw views ("jail break").',
+        yellow: 'Stayed-to-Watch 55%–69%; APV 65%–79%; stuck at 2K–10K raw views. Action: Cut intro throat-clearing, use visual paradox frame 1, tighten to 45–50s.',
+        red: 'Stayed-to-Watch <50% across 7+ uploads; APV <60%; flatlined <1,000 raw views. Action: Immediate visual & voice overhaul—packaging reads as generic AI slop.'
+      },
+      day14: {
+        output: '18–24 Shorts + 4 Long-Form Videos',
+        green: 'Stayed-to-Watch ≥75% on winning sub-topics; APV ≥85%–95%; ≥1 Short breaks 100K+ engaged views (~200K+ raw) with ≥300K total engaged, OR 1 Long-Form clears 5K+ views (≥5m AVD).',
+        yellow: 'Stayed-to-Watch 68%–74%; consistent 15K–40K raw views, no 100K+ outlier yet. Action: Double down strictly on top 2 brand categories (e.g., Retail Wars / Food Chains).',
+        red: 'Zero Shorts >15K raw views AND zero Long-Form >1,500 views after 20+ Shorts. Action: Hard Pivot on Day 15 to #2 Backup Niche (Aviation/Engineering) on a fresh channel.'
+      },
+      day25: {
+        output: '35–45 Shorts + 7–8 Long-Form Videos',
+        green: 'Shorts Path Alive: ≥2.5M engaged views (~5M raw) + active pace ≥150K–200K engaged/day (≥1 Short >1M raw); OR Long-Form Path Alive: ≥1,500 watch hours & ≥500 subs.',
+        yellow: 'Shorts stalled at 500K–2M engaged views, but Long-Form holds 1,000+ watch hours & 600+ subs. Action: Shift 70% of effort to 3x/wk 10–12 min compilations to hit 4,000 hrs by Day 40.',
+        red: 'Under 250K engaged Shorts views AND under 500 long-form watch hours. Action: Abort Jan 31 sprint to prevent burnout; pivot to sustainable Q1–Q2 2027 long-form compounding.'
+      },
+      day40: {
+        output: '60+ Shorts + 10–12 Long-Form Videos (~Jan 15–20)',
+        green: '1,000+ subs AND (10M engaged Shorts views OR 4,000 public long-form watch hours) in Earn tab. Action: Run Section 4 Audit & submit YPP immediately with 10+ days review buffer.',
+        yellow: 'Sitting at 80%–95% of threshold (8M+ Shorts views or 3,300+ watch hours). Action: Run an all-out 7-day push publishing sequels to your #1 breakout topic.',
+        red: 'Below 70% of both thresholds by Day 40. Action: Accept Feb 1 transition cleanly and commit to the 8,000-hour long-form path (11x–34x higher revenue per view than Shorts).'
+      }
+    };
+
+    const conceptsData = [
+      {
+        num: 1,
+        cat: 'Retail',
+        title: 'Why Costco Refuses to Sell French Fries',
+        tag: 'Retail Unit Economics',
+        hook: '"Costco runs one of the most famous cheap food courts in America—so why won\'t they put French fries on the menu?"',
+        visual: 'Crisp split-screen of a $1.50 Costco menu board next to a red "X" stamping over golden fries, animated kitchen throughput counter.',
+        why: 'Validated by Peralonomics (556K views, 8.1x breakout); pairs universal US shopping curiosity with fryer/kitchen economics.'
+      },
+      {
+        num: 2,
+        cat: 'Retail',
+        title: 'The $100M Cookie Mistake Krispy Kreme Repeated',
+        tag: 'Brand Dilution',
+        hook: '"In 2008, Mrs. Fields went bankrupt after one grocery-store mistake—and Krispy Kreme walked into the exact same trap."',
+        visual: 'Mall storefront photo crumbling into a plastic supermarket cookie tray with a red 2008 bankruptcy stamp.',
+        why: 'Modeled on Peralonomics\'s 777K-view narrative linking Mrs. Fields\'s mall decline and Krispy Kreme\'s grocery-bag freshness failure.'
+      },
+      {
+        num: 3,
+        cat: 'Rivalry',
+        title: 'How Costco Beats Sam\'s Club by Paying Workers More',
+        tag: 'Counterintuitive Strategy',
+        hook: '"Sam\'s Club is owned by Walmart—the biggest retailer on Earth—yet Costco crushes them by doing the exact opposite with payroll."',
+        visual: 'Animated head-to-head scoreboard: Costco vs. Sam\'s Club employee turnover bar dropping as store efficiency rises.',
+        why: 'Mirrors Daily Money Brief\'s late-2026 2.5M-view (32x breakout) hit; sparks heavy US comment-section debate.'
+      },
+      {
+        num: 4,
+        cat: 'Moat',
+        title: 'How Canned Water in a Beer Can Built a Cult Brand',
+        tag: 'Packaging Psychology',
+        hook: '"How did a startup take plain mountain water, pour it into a tallboy beer can, and turn it into a billion-dollar obsession?"',
+        visual: 'Fast zoom on a tallboy aluminum can transforming from a punk-rock label into Liquid Death with a rolling valuation ticker.',
+        why: 'Proven US curiosity magnet (PureBusiness pulled 4.99M views on Liquid Death\'s origin); sharp visual contrast holds past second 3.'
+      },
+      {
+        num: 5,
+        cat: 'Retail',
+        title: 'Why Raising Cane\'s Only Sells One Thing',
+        tag: 'Menu Engineering',
+        hook: '"Most American fast-food chains obsess over adding dozens of menu items—Raising Cane\'s basically sells one meal, and somehow dominates the drive-thru."',
+        visual: 'Blurred montage of a bloated fast-food menu snapping cleanly into a single chicken finger box with a rising per-store bar.',
+        why: 'PureBusiness pulled 534K views on Raising Cane\'s; contrasting with legacy US fast-food menus drives instant familiarity.'
+      },
+      {
+        num: 6,
+        cat: 'Moat',
+        title: 'How Gillette Used the US Army to Hook Every Man in America',
+        tag: 'Razor-and-Blade Moat',
+        hook: '"In 1901, MIT engineers told King Gillette his razor was physically impossible—years later, the US Army handed out 3.5 million of them for free."',
+        visual: 'Vintage 1901 patent blueprint morphing into WWI supply crates and a $57B Procter & Gamble buyout headline.',
+        why: 'Directly adapts the verified numbers and pacing of PureBusiness\'s 9.96M-view #1 outlier, front-loading the MIT & US Army paradox.'
+      },
+      {
+        num: 7,
+        cat: 'Rivalry',
+        title: 'The "1/3-Pound Burger" Math Blunder',
+        tag: 'Consumer Psychology',
+        hook: '"A&W tried to beat McDonald\'s with a bigger, cheaper burger—and it flopped because American shoppers failed fourth-grade fractions."',
+        visual: 'Bold animated "1/3 LB vs. 1/4 LB" fraction graphic on kraft paper with a red failure stamp hitting the larger burger.',
+        why: 'Evergreen US consumer psychology blunder; reliably triggers comment debate and replay loops.'
+      },
+      {
+        num: 8,
+        cat: 'Rivalry',
+        title: 'How Sears Blew a Century-Long Head Start Over Amazon',
+        tag: 'Corporate Hubris',
+        hook: '"Long before Amazon existed, Sears already owned the American mail-order empire—so how did they lose everything to Jeff Bezos?"',
+        visual: 'Vintage Sears mail-order catalog page cross-fading into an empty, boarded-up US shopping mall parking lot.',
+        why: 'High-emotion US nostalgia plus corporate hubris; vidIQ shows "sears bankruptcy" search demand jumped +84%.'
+      },
+      {
+        num: 9,
+        cat: 'Moat',
+        title: 'How Warby Parker Broke America\'s Hidden Eyewear Monopoly',
+        tag: 'Disruption Mechanics',
+        hook: '"Walk into almost any sunglasses store in America, and most of the competing brands on the wall trace back to the same eyewear giant—until Warby Parker broke the playbook."',
+        visual: 'Camera panning across competing eyewear storefronts collapsing under one corporate umbrella, then cutting to a direct-to-consumer shipping box.',
+        why: 'Validated by PureBusiness (1.77M views on Warby Parker); "hidden monopoly" frames earn strong Stayed-to-Watch retention.'
+      },
+      {
+        num: 10,
+        cat: 'Rivalry',
+        title: 'Pepsi\'s Most Ruthless Marketing Stunt Against Coca-Cola',
+        tag: 'Absurd Brand Wars',
+        hook: '"Coca-Cola owned the planet—so Pepsi spent decades pulling off the most ruthless marketing stunts in American business history to steal their customers."',
+        visual: 'Split-screen red vs. blue soda-can timeline sliding into blind taste-test booths and viral ad-war headlines.',
+        why: 'Soda brand war Shorts consistently spike in US feeds (e.g., 269K views in 1 day); real corporate rivalry stays 100% YPP-safe.'
+      }
+    ];
+
+    const verdictCtx = document.getElementById('verdictChart').getContext('2d');
+    const verdictChart = new Chart(verdictCtx, {
+      type: 'bar',
+      data: {
+        labels: [
+          wrapLabel('Metricool Avg Short (2026)'),
+          wrapLabel('Socialinsider <5K Subs Avg'),
+          wrapLabel('Req. Views / Long-Form (Hybrid)'),
+          wrapLabel('Req. Engaged Views / Short'),
+          wrapLabel('Req. Raw Public Views / Short')
+        ],
+        datasets: [{
+          label: 'Views per Video (Log Scale)',
+          data: [647, 15160, 3636, 166667, 333333],
+          backgroundColor: ['#A8A29E', '#78716C', '#15803D', '#B45309', '#B91C1C'],
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: ctx => ` ${Number(ctx.raw).toLocaleString()} views`
+            }
+          }
+        },
+        scales: {
+          y: {
+            type: 'logarithmic',
+            grid: { color: '#E6E0D6' },
+            ticks: {
+              font: { family: 'JetBrains Mono', size: 10 },
+              callback: val => Number(val).toLocaleString()
+            }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { font: { family: 'Plus Jakarta Sans', size: 10, weight: '600' } }
+          }
+        }
+      }
+    });
+
+    const updateVerdictSim = () => {
+      const shortsPerDay = parseFloat(document.getElementById('sim-shorts-per-day').value);
+      const engagedRatio = parseInt(document.getElementById('sim-engaged-ratio').value, 10) / 100;
+      const lfPerWeek = parseInt(document.getElementById('sim-longform-per-wk').value, 10);
+
+      const totalShorts = Math.round(shortsPerDay * 40);
+      const totalRawNeeded = Math.round(10000000 / engagedRatio);
+      const reqEngagedPerShort = Math.round(10000000 / totalShorts);
+      const reqRawPerShort = Math.round(totalRawNeeded / totalShorts);
+
+      const totalLf = Math.round((40 / 7) * lfPerWeek);
+      const reqLfViews = totalLf > 0 ? Math.round(40000 / totalLf) : 0;
+
+      const rollingRawDaily = Math.round(111111 / engagedRatio);
+
+      document.getElementById('sim-shorts-per-day-val').textContent = `${shortsPerDay} Shorts/day (${totalShorts} total)`;
+      document.getElementById('sim-engaged-ratio-val').textContent = `${Math.round(engagedRatio * 100)}% (${(totalRawNeeded / 1000000).toFixed(1)}M raw needed)`;
+      document.getElementById('sim-longform-per-wk-val').textContent = lfPerWeek === 0 ? '0 videos/wk (Shorts-Only)' : `${lfPerWeek} videos/wk (${totalLf} total)`;
+
+      document.getElementById('sim-req-raw-per-short').textContent = `${reqRawPerShort.toLocaleString()} views`;
+      document.getElementById('sim-req-lf-per-vid').textContent = lfPerWeek === 0 ? 'Disabled (Shorts-Only)' : `${reqLfViews.toLocaleString()} views`;
+      document.getElementById('sim-rolling-floor').textContent = `${rollingRawDaily.toLocaleString()} raw views/day`;
+
+      verdictChart.data.datasets[0].data = [647, 15160, lfPerWeek === 0 ? 0 : reqLfViews, reqEngagedPerShort, reqRawPerShort];
+      verdictChart.update();
+    };
+
+    ['sim-shorts-per-day', 'sim-engaged-ratio', 'sim-longform-per-wk'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateVerdictSim);
+    });
+
+    const nicheCtx = document.getElementById('nicheChart').getContext('2d');
+    let nicheChartMode = 'score';
+    const nicheChart = new Chart(nicheCtx, {
+      type: 'bar',
+      data: {
+        labels: nicheData.map(n => wrapLabel(n.shortName, 16)),
+        datasets: [{
+          label: 'Overall Viability Score (/100)',
+          data: nicheData.map(n => n.score),
+          backgroundColor: nicheData.map((n, i) => i === 0 ? '#B45309' : i === 1 ? '#1E3A5F' : '#A8A29E'),
+          borderRadius: 6
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: ctx => nicheChartMode === 'score' ? ` Score: ${ctx.raw} / 100` : ` Mid US RPM: $${Number(ctx.raw).toFixed(2)}`
+            }
+          }
+        },
+        scales: {
+          x: {
+            beginAtZero: true,
+            max: 100,
+            grid: { color: '#E6E0D6' },
+            ticks: { font: { family: 'JetBrains Mono', size: 10 } }
+          },
+          y: {
+            grid: { display: false },
+            ticks: { font: { family: 'Plus Jakarta Sans', size: 11, weight: '600' } }
+          }
+        }
+      }
+    });
+
+    document.getElementById('btn-chart-score').addEventListener('click', function () {
+      nicheChartMode = 'score';
+      this.classList.add('tab-active');
+      this.classList.remove('bg-paper', 'text-ink');
+      const other = document.getElementById('btn-chart-rpm');
+      other.classList.remove('tab-active');
+      other.classList.add('bg-paper', 'text-ink');
+      nicheChart.data.datasets[0].data = nicheData.map(n => n.score);
+      nicheChart.options.scales.x.max = 100;
+      nicheChart.options.scales.x.ticks.callback = val => val;
+      nicheChart.update();
+    });
+
+    document.getElementById('btn-chart-rpm').addEventListener('click', function () {
+      nicheChartMode = 'rpm';
+      this.classList.add('tab-active');
+      this.classList.remove('bg-paper', 'text-ink');
+      const other = document.getElementById('btn-chart-score');
+      other.classList.remove('tab-active');
+      other.classList.add('bg-paper', 'text-ink');
+      nicheChart.data.datasets[0].data = nicheData.map(n => n.rpmMid);
+      nicheChart.options.scales.x.max = 0.30;
+      nicheChart.options.scales.x.ticks.callback = val => `$${Number(val).toFixed(2)}`;
+      nicheChart.update();
+    });
+
+    let selectedMusicMultiplier = 1;
+    const updateRevenueCalc = () => {
+      const select = document.getElementById('calc-niche');
+      const option = select.options[select.selectedIndex];
+      const low = parseFloat(option.dataset.low);
+      const mid = parseFloat(option.value);
+      const high = parseFloat(option.dataset.high);
+      const viewsM = parseFloat(document.getElementById('calc-views').value);
+      const q1Factor = document.getElementById('calc-q1').checked ? 0.66 : 1;
+
+      const effLow = low * selectedMusicMultiplier * q1Factor;
+      const effMid = mid * selectedMusicMultiplier * q1Factor;
+      const effHigh = high * selectedMusicMultiplier * q1Factor;
+
+      const payLow = Math.round(viewsM * 1000 * effLow);
+      const payHigh = Math.round(viewsM * 1000 * effHigh);
+
+      document.getElementById('calc-views-val').textContent = `${viewsM.toFixed(1)}M Engaged (~${(viewsM * 2).toFixed(0)}M Raw)`;
+      document.getElementById('calc-payout').textContent = `$${payLow.toLocaleString()} – $${payHigh.toLocaleString()}`;
+      document.getElementById('calc-effective-rpm').textContent = `Effective US RPM: $${effLow.toFixed(2)} – $${effHigh.toFixed(2)} (Mid $${effMid.toFixed(2)})`;
+
+      const badge = document.getElementById('calc-floor-badge');
+      if (viewsM >= 3.33) {
+        badge.textContent = 'Above 3.33M/mo Floor';
+        badge.className = 'font-mono text-[11px] px-2 py-0.5 rounded bg-pass/20 text-green-300';
+      } else {
+        badge.textContent = 'Below 3.33M/mo Floor ($0 Payout)';
+        badge.className = 'font-mono text-[11px] px-2 py-0.5 rounded bg-danger/30 text-red-200';
+      }
+    };
+
+    document.getElementById('calc-niche').addEventListener('change', updateRevenueCalc);
+    document.getElementById('calc-views').addEventListener('input', updateRevenueCalc);
+    document.getElementById('calc-q1').addEventListener('change', updateRevenueCalc);
+    document.querySelectorAll('.music-btn').forEach(btn => {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.music-btn').forEach(b => {
+          b.classList.remove('tab-active');
+          b.classList.add('bg-paper');
+        });
+        this.classList.add('tab-active');
+        this.classList.remove('bg-paper');
+        selectedMusicMultiplier = parseFloat(this.dataset.music);
+        updateRevenueCalc();
+      });
+    });
+
+    const renderNicheTable = (sortBy = 'score') => {
+      const sorted = [...nicheData].sort((a, b) => {
+        if (sortBy === 'rpm') return b.rpmMid - a.rpmMid;
+        if (sortBy === 'us') return b.usPull - a.usPull;
+        if (sortBy === 'safety') return b.safety - a.safety;
+        return b.score - a.score;
+      });
+      const tbody = document.getElementById('niche-table-body');
+      tbody.innerHTML = sorted.map(n => `
+        <tr class="${n.highlight ? 'bg-amberlight/30 font-medium' : 'hover:bg-paper'} transition">
+          <td class="py-3 px-4 font-bold text-ink">${n.name}</td>
+          <td class="py-3 px-3 font-mono">${n.breakout}</td>
+          <td class="py-3 px-3 font-mono font-semibold ${n.usPull >= 8 ? 'text-pass' : 'text-ink'}">${n.usPull.toFixed(1)} / 10</td>
+          <td class="py-3 px-3 font-mono">$${n.rpmLow.toFixed(2)}–$${n.rpmHigh.toFixed(2)}</td>
+          <td class="py-3 px-3 font-mono text-muted">${n.rev5M} / <strong class="text-ink">${n.rev10M}</strong></td>
+          <td class="py-3 px-3">${n.speed}</td>
+          <td class="py-3 px-3 font-mono ${n.safety < 6 ? 'text-danger font-bold' : 'text-ink'}">${n.safety.toFixed(1)} / 10</td>
+          <td class="py-3 px-3 text-muted">${n.saturation}</td>
+          <td class="py-3 px-4 text-right font-mono font-bold ${n.score >= 80 ? 'text-pass' : 'text-ink'}">${n.score} / 100</td>
+        </tr>
+      `).join('');
+    };
+    renderNicheTable();
+    document.getElementById('table-sort').addEventListener('change', e => renderNicheTable(e.target.value));
+
+    const caseCtx = document.getElementById('caseStudyChart').getContext('2d');
+    new Chart(caseCtx, {
+      type: 'bar',
+      data: {
+        labels: [
+          wrapLabel('Enzo (49 vids)'),
+          wrapLabel('FarFlight (298 vids)'),
+          wrapLabel('Top Vault (38 vids)'),
+          wrapLabel('PureBusiness (467 vids)'),
+          wrapLabel('Master Psych (596 vids)'),
+          wrapLabel('Genius Kat (623 vids)'),
+          wrapLabel('Justice Desk (1,897 vids)'),
+          wrapLabel('Busiqora (106 vids)')
+        ],
+        datasets: [{
+          label: 'Average Views per Short',
+          data: [6590000, 1710000, 1050000, 275000, 2407, 1861, 1170, 327],
+          backgroundColor: ['#15803D', '#1E3A5F', '#1E3A5F', '#B45309', '#B91C1C', '#B91C1C', '#B91C1C', '#B91C1C'],
+          borderRadius: 5
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: ctx => ` ${Number(ctx.raw).toLocaleString()} avg views/Short`
+            }
+          }
+        },
+        scales: {
+          x: {
+            type: 'logarithmic',
+            grid: { color: '#E6E0D6' },
+            ticks: {
+              font: { family: 'JetBrains Mono', size: 10 },
+              callback: val => Number(val).toLocaleString()
+            }
+          },
+          y: {
+            grid: { display: false },
+            ticks: { font: { family: 'Plus Jakarta Sans', size: 10, weight: '600' } }
+          }
+        }
+      }
+    });
+
+    document.getElementById('btn-blueprint-1').addEventListener('click', function () {
+      this.classList.add('tab-active');
+      this.classList.remove('bg-paper', 'text-ink');
+      const b2 = document.getElementById('btn-blueprint-2');
+      b2.classList.remove('tab-active');
+      b2.classList.add('bg-paper', 'text-ink');
+      document.getElementById('blueprint-1-content').classList.remove('hidden');
+      document.getElementById('blueprint-2-content').classList.add('hidden');
+    });
+
+    document.getElementById('btn-blueprint-2').addEventListener('click', function () {
+      this.classList.add('tab-active');
+      this.classList.remove('bg-paper', 'text-ink');
+      const b1 = document.getElementById('btn-blueprint-1');
+      b1.classList.remove('tab-active');
+      b1.classList.add('bg-paper', 'text-ink');
+      document.getElementById('blueprint-2-content').classList.remove('hidden');
+      document.getElementById('blueprint-1-content').classList.add('hidden');
+    });
+
+    const auditItems = document.querySelectorAll('.audit-item');
+    const updateAuditScore = () => {
+      const checked = document.querySelectorAll('.audit-item:checked').length;
+      const badge = document.getElementById('audit-score-badge');
+      if (checked === 8) {
+        badge.textContent = '8 / 8 Passed (Ready for YPP Review)';
+        badge.className = 'font-mono text-xs font-bold px-3 py-1 rounded-full bg-passbg text-pass';
+      } else if (checked >= 5) {
+        badge.textContent = `${checked} / 8 Passed (Fix Remaining Risks)`;
+        badge.className = 'font-mono text-xs font-bold px-3 py-1 rounded-full bg-warnbg text-warn';
+      } else {
+        badge.textContent = `${checked} / 8 Passed (High Rejection Risk)`;
+        badge.className = 'font-mono text-xs font-bold px-3 py-1 rounded-full bg-dangerbg text-danger';
+      }
+    };
+    auditItems.forEach(item => item.addEventListener('change', updateAuditScore));
+
+    document.getElementById('btn-swap-bad').addEventListener('click', function () {
+      this.className = 'flex-1 py-1.5 px-2 rounded border border-borderwarm text-xs font-bold bg-dangerbg text-danger';
+      document.getElementById('btn-swap-good').className = 'flex-1 py-1.5 px-2 rounded border border-borderwarm text-xs font-bold bg-paper text-ink';
+      document.getElementById('swap-preview').innerHTML = `
+        <div class="font-mono text-[11px] text-danger font-bold">VERDICT: REJECTED (Generic/Repetitive)</div>
+        <ul class="space-y-1 text-muted">
+          <li>&bull; "3 Dark Psychology Tricks CEOs Use" (45s, Midjourney suit portrait + stock captions)</li>
+          <li>&bull; "3 Dark Psychology Tricks Billionaires Use" (45s, identical suit portrait + stock captions)</li>
+          <li>&bull; "3 Dark Psychology Tricks Brands Use" (45s, identical suit portrait + stock captions)</li>
+        </ul>
+      `;
+    });
+
+    document.getElementById('btn-swap-good').addEventListener('click', function () {
+      this.className = 'flex-1 py-1.5 px-2 rounded border border-borderwarm text-xs font-bold bg-passbg text-pass';
+      document.getElementById('btn-swap-bad').className = 'flex-1 py-1.5 px-2 rounded border border-borderwarm text-xs font-bold bg-paper text-ink';
+      document.getElementById('swap-preview').innerHTML = `
+        <div class="font-mono text-[11px] text-pass font-bold">VERDICT: APPROVED (Original Transformative Commentary)</div>
+        <ul class="space-y-1 text-muted">
+          <li>&bull; "Why Costco Refuses to Sell French Fries" (54s, kitchen floorplan + $1.50 loss-leader math)</li>
+          <li>&bull; "How Gillette Used the US Army in WWI" (62s, 1901 patent blueprint + 3.5M unit supply chain)</li>
+          <li>&bull; "A&W's 1/3-Pound Burger Fraction Blunder" (38s, 1980s focus-group breakdown + price chart)</li>
+        </ul>
+      `;
+    });
+
+    const sprintCtx = document.getElementById('sprintChart').getContext('2d');
+    new Chart(sprintCtx, {
+      type: 'line',
+      data: {
+        labels: ['Day 1', 'Day 7', 'Day 14', 'Day 25', 'Day 33', 'Day 40 (Submit)'],
+        datasets: [
+          {
+            label: 'Required Breakout Path (Engaged Views)',
+            data: [0, 75000, 450000, 2600000, 6200000, 10200000],
+            borderColor: '#15803D',
+            backgroundColor: 'rgba(21, 128, 61, 0.1)',
+            fill: true,
+            tension: 0.35,
+            borderWidth: 2.5
+          },
+          {
+            label: 'Stalled / Pivot-to-Long-Form Path',
+            data: [0, 18000, 110000, 650000, 1200000, 1900000],
+            borderColor: '#B91C1C',
+            borderDash: [5, 5],
+            tension: 0.3,
+            borderWidth: 2
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { font: { family: 'Plus Jakarta Sans', size: 11 } }
+          },
+          tooltip: {
+            callbacks: {
+              label: ctx => ` ${ctx.dataset.label}: ${Number(ctx.raw).toLocaleString()} views`
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            grid: { color: '#E6E0D6' },
+            ticks: {
+              font: { family: 'JetBrains Mono', size: 10 },
+              callback: val => `${(val / 1000000).toFixed(1)}M`
+            }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { font: { family: 'Plus Jakarta Sans', size: 11, weight: '600' } }
+          }
+        }
+      }
+    });
+
+    const updateTriage = () => {
+      const day = parseInt(document.getElementById('triage-day').value, 10);
+      const stw = parseFloat(document.getElementById('triage-stw').value) || 0;
+      const apv = parseFloat(document.getElementById('triage-apv').value) || 0;
+      const views = parseFloat(document.getElementById('triage-views').value) || 0;
+      const out = document.getElementById('triage-output');
+
+      let status = 'green';
+      let title = 'GREEN LIGHT: DOUBLE DOWN';
+      let msg = '';
+
+      if (day === 7) {
+        if (stw >= 70 && apv >= 80 && views >= 15000) {
+          status = 'green';
+          msg = 'Hook validated (≥70% Stayed-to-Watch, ≥80% APV) and breaking out of view jail. Scale to 1.5–2 Shorts/day and expand top 2 topics into 10-min long-form episodes.';
+        } else if (stw < 50 || apv < 60 || views < 1000) {
+          status = 'red';
+          title = 'RED LIGHT: OVERHAUL PACKAGING NOW';
+          msg = 'Retention or velocity is flatlined. Your opening 3 seconds or visual style reads as generic AI slop. Switch to paper-and-receipt graphics and own-voice narration immediately.';
+        } else {
+          status = 'yellow';
+          title = 'YELLOW LIGHT: FIX HOOK & RUNTIME';
+          msg = 'Mid-tier retention (55%–69% STW). Cut all intro throat-clearing, start on a sharp paradox frame, and tighten runtime to 45–50 seconds.';
+        }
+      } else if (day === 14) {
+        if (stw >= 75 && views >= 300000) {
+          status = 'green';
+          msg = 'Breakout velocity confirmed (≥300K engaged views / 100K+ single Short). Double down exclusively on your winning US brand sub-topics.';
+        } else if (views < 30000) {
+          status = 'red';
+          title = 'RED LIGHT: HARD PIVOT ON DAY 15';
+          msg = 'Zero breakout traction after ~20 Shorts. Pivot immediately on Day 15 to #2 Backup Niche (Aviation & Engineering Disasters) or shift 80% of hours to search-backed Long-Form.';
+        } else {
+          status = 'yellow';
+          title = 'YELLOW LIGHT: NARROW TO TOP 2 SUB-TOPICS';
+          msg = 'Consistent 15K–40K views without a 100K+ outlier yet. Cut weak angles and publish sequels around your top 2 highest-STW retail/brand stories.';
+        }
+      } else if (day === 25) {
+        if (views >= 2500000) {
+          status = 'green';
+          msg = 'Shorts path is alive (≥2.5M engaged views). Scale to 2 Shorts/day replicating your breakout structure to cross 10M engaged views by Day 40.';
+        } else if (views < 250000) {
+          status = 'red';
+          title = 'RED LIGHT: ABORT JAN 31 SPRINT';
+          msg = 'Under 250K engaged views at Day 25 makes 10M by Jan 20 statistically improbable. Avoid burnout and shift to sustainable Q1–Q2 2027 long-form compounding.';
+        } else {
+          status = 'yellow';
+          title = 'YELLOW LIGHT: PIVOT TO LONG-FORM PRIORITY';
+          msg = 'Shorts stalled at 500K–2M engaged views. Dedicate 70% of production time to 3x/week 10–12 min compilations to lock in 4,000 watch hours by Day 40.';
+        }
+      } else {
+        if (views >= 10000000) {
+          status = 'green';
+          title = 'GREEN LIGHT: SUBMIT YPP TODAY';
+          msg = 'Threshold cleared! Run the Section 4 YPP Survival Audit and submit immediately to preserve a 10+ day buffer before January 31, 2027.';
+        } else if (views >= 8000000) {
+          status = 'yellow';
+          title = 'YELLOW LIGHT: 7-DAY ALL-OUT PUSH';
+          msg = 'At 80%–95% of threshold. Publish immediate sequels to your #1 breakout Short/Long-Form topic over the next 7 days while keeping strict policy compliance.';
+        } else {
+          status = 'red';
+          title = 'RED LIGHT: TRANSITION TO 8,000-HR LONG-FORM';
+          msg = 'Below 70% at Day 40. Accept the Feb 1 threshold change cleanly and focus on long-form episodes where revenue per view is 11x–34x higher than Shorts.';
+        }
+      }
+
+      if (status === 'green') {
+        out.className = 'mt-4 rounded-xl p-4 bg-passbg border border-pass/30 text-xs space-y-1.5';
+        out.innerHTML = `<div class="font-mono font-bold text-pass uppercase">${title}</div><p class="text-ink leading-relaxed">${msg}</p>`;
+      } else if (status === 'yellow') {
+        out.className = 'mt-4 rounded-xl p-4 bg-warnbg border border-warn/30 text-xs space-y-1.5';
+        out.innerHTML = `<div class="font-mono font-bold text-warn uppercase">${title}</div><p class="text-ink leading-relaxed">${msg}</p>`;
+      } else {
+        out.className = 'mt-4 rounded-xl p-4 bg-dangerbg border border-danger/30 text-xs space-y-1.5';
+        out.innerHTML = `<div class="font-mono font-bold text-danger uppercase">${title}</div><p class="text-ink leading-relaxed">${msg}</p>`;
+      }
+    };
+
+    ['triage-day', 'triage-stw', 'triage-apv', 'triage-views'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateTriage);
+      document.getElementById(id).addEventListener('change', updateTriage);
+    });
+
+    const renderCheckpointDetails = (key) => {
+      const d = checkpointData[key];
+      document.getElementById('cp-detail-grid').innerHTML = `
+        <div class="bg-passbg/60 border border-pass/25 rounded-xl p-4">
+          <div class="font-mono font-bold text-pass uppercase mb-1">Green Light (Double Down)</div>
+          <div class="font-mono text-[11px] text-ink/70 mb-2">Target Output: ${d.output}</div>
+          <p class="text-ink leading-relaxed">${d.green}</p>
+        </div>
+        <div class="bg-warnbg/70 border border-warn/25 rounded-xl p-4">
+          <div class="font-mono font-bold text-warn uppercase mb-1">Yellow Light (Fix Hook / Path)</div>
+          <div class="font-mono text-[11px] text-ink/70 mb-2">Target Output: ${d.output}</div>
+          <p class="text-ink leading-relaxed">${d.yellow}</p>
+        </div>
+        <div class="bg-dangerbg/60 border border-danger/25 rounded-xl p-4">
+          <div class="font-mono font-bold text-danger uppercase mb-1">Red Light (Kill / Pivot Now)</div>
+          <div class="font-mono text-[11px] text-ink/70 mb-2">Target Output: ${d.output}</div>
+          <p class="text-ink leading-relaxed">${d.red}</p>
+        </div>
+      `;
+    };
+    renderCheckpointDetails('day7');
+
+    document.querySelectorAll('.cp-tab').forEach(btn => {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.cp-tab').forEach(b => {
+          b.classList.remove('tab-active');
+          b.classList.add('bg-paper');
+        });
+        this.classList.add('tab-active');
+        this.classList.remove('bg-paper');
+        renderCheckpointDetails(this.dataset.cp);
+      });
+    });
+
+    const renderConcepts = (filter = 'all') => {
+      const list = filter === 'all' ? conceptsData : conceptsData.filter(c => c.cat === filter);
+      document.getElementById('concepts-grid').innerHTML = list.map(c => `
+        <article class="bg-card border border-borderwarm rounded-2xl p-5 editorial-shadow flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded bg-sand text-ink">#${String(c.num).padStart(2, '0')} &bull; ${c.tag}</span>
+              <button type="button" data-hook="${c.hook.replace(/"/g, '&quot;')}" class="copy-hook-btn font-mono text-[11px] text-amberaccent hover:underline font-semibold">Copy 3s Hook</button>
+            </div>
+            <h3 class="font-bold text-base text-ink">${c.title}</h3>
+            <div class="mt-2.5 bg-paper border-l-2 border-amberaccent p-3 rounded-r-lg">
+              <span class="font-mono text-[10px] uppercase text-muted block mb-0.5">0:00–0:03 Spoken Hook</span>
+              <p class="text-xs font-semibold text-ink italic">${c.hook}</p>
+            </div>
+            <div class="mt-2.5 text-xs space-y-1.5">
+              <p class="text-muted"><strong class="text-ink">Opening Visual Beat:</strong> ${c.visual}</p>
+              <p class="text-muted"><strong class="text-ink">US Traffic &amp; Retention Edge:</strong> ${c.why}</p>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('.copy-hook-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          navigator.clipboard.writeText(this.dataset.hook);
+          const orig = this.textContent;
+          this.textContent = 'Copied!';
+          setTimeout(() => { this.textContent = orig; }, 1500);
+        });
+      });
+    };
+    renderConcepts();
+
+    document.querySelectorAll('.concept-filter').forEach(btn => {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.concept-filter').forEach(b => {
+          b.classList.remove('tab-active');
+          b.classList.add('bg-card');
+        });
+        this.classList.add('tab-active');
+        this.classList.remove('bg-card');
+        renderConcepts(this.dataset.cat);
+      });
+    });
+  </script>
+</body>
+</html>
